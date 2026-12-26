@@ -1,0 +1,19 @@
+{
+  "name": "cf_ai_incident_triage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Edge Payment & API Incident Triage Copilot built on Cloudflare Workers AI (Llama 3.3), Workflows, SQLite Durable Objects, and Workers Static Assets.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "cf-typegen": "wrangler types"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260401.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1",
+    "wrangler": "^4.14.0"
+  }
+}

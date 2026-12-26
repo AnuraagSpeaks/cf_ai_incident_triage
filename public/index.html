@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>EdgeGuard — Cloudflare AI Payment Incident Triage</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">EG</div>
+          <div>
+            <h1>EdgeGuard AI</h1>
+            <p class="subtitle">
+              Workers AI (Llama 3.3) &bull; Cloudflare Workflows &bull; Durable Object SQLite Memory
+            </p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <label class="session-label" for="session-id-input">Session</label>
+          <input
+            id="session-id-input"
+            type="text"
+            value="default-session"
+            maxlength="64"
+            aria-label="Session ID"
+          />
+          <button id="switch-session-btn" type="button" class="btn-secondary">
+            Load
+          </button>
+          <button id="reset-session-btn" type="button" class="btn-danger">
+            Clear Memory
+          </button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <aside class="sidebar" aria-label="Session Incident Memory">
+          <div class="sidebar-section">
+            <h2>Quick Sample Incidents</h2>
+            <div class="sample-list">
+              <button
+                type="button"
+                class="sample-btn"
+                data-sample="timeout"
+              >
+                P1: Bank Gateway 504 Timeout Storm
+              </button>
+              <button
+                type="button"
+                class="sample-btn"
+                data-sample="duplicate"
+              >
+                P1: Duplicate Charge / Idempotency Race
+              </button>
+              <button
+                type="button"
+                class="sample-btn"
+                data-sample="reconcile"
+              >
+                P1: Settlement MIS Reconciliation Mismatch
+              </button>
+            </div>
+          </div>
+
+          <div class="sidebar-section">
+            <h2>Persisted Incident Memory</h2>
+            <p class="muted-hint">
+              Stored per session inside Durable Object SQLite.
+            </p>
+            <ul id="incident-list" class="incident-list"></ul>
+          </div>
+        </aside>
+
+        <main class="chat-pane">
+          <div
+            id="workflow-banner"
+            class="workflow-banner hidden"
+            role="status"
+            aria-live="polite"
+          ></div>
+
+          <section
+            id="messages"
+            class="messages"
+            aria-label="Incident triage conversation"
+            aria-live="polite"
+          ></section>
+
+          <form id="chat-form" class="composer">
+            <div class="mode-row" role="radiogroup" aria-label="Submission mode">
+              <label class="mode-option">
+                <input
+                  type="radio"
+                  name="mode"
+                  value="triage"
+                  checked
+                />
+                <span>Deep Triage (Workflow + Llama 3.3)</span>
+              </label>
+              <label class="mode-option">
+                <input
+                  type="radio"
+                  name="mode"
+                  value="chat"
+                />
+                <span>Follow-up Chat (DO Memory + Llama 3.3)</span>
+              </label>
+            </div>
+
+            <div class="input-row">
+              <label for="chat-input" class="visually-hidden">
+                Paste payment logs, error payloads, or ask a follow-up question
+              </label>
+              <textarea
+                id="chat-input"
+                rows="3"
+                placeholder="Paste gateway logs, webhook errors, or ask a follow-up question... (Enter to send, Shift+Enter for newline)"
+                required
+              ></textarea>
+              <button id="send-button" type="submit" class="btn-primary">
+                Run
+              </button>
+            </div>
+          </form>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
